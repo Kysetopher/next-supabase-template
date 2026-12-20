@@ -1,6 +1,9 @@
-import { Loading } from "@/components/ui/loading";
+import { Spinner } from "@chris/ui";
 
-/** Inside the protected layout, so the sidebar stays put while a page loads. */
 export default function ProtectedLoading() {
-  return <Loading containerClassName="min-h-0 flex-1" />;
+  return (
+    <div className="flex min-h-0 flex-1 items-center justify-center">
+      <Spinner className="size-12 text-primary" />
+    </div>
+  );
 }

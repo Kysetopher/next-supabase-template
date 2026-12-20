@@ -3,7 +3,7 @@
 All documentation for this project lives in this folder, and every file here must be linked from both [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md), and from this index.
 
 - [SETUP.md](SETUP.md) — the agent-run setup: paste one prompt into an AI coding agent and it sets the project up end to end, stopping for the steps only the user can do.
-- [PROJECT.md](PROJECT.md) — what this project is: stack, routes, repository layout, scripts, and how to start a new project from the template.
+- [PROJECT.md](PROJECT.md) — what this project is: stack, the component library (`@chris/ui`, pinned; how to take its updates), routes, repository layout, scripts, and how to start a new project from the template.
 - [PRACTICES.md](PRACTICES.md) — coding conventions: components, styling, data and security, testing, and general project structure.
 - [AUTH.md](AUTH.md) — server-only Supabase Auth: the middleware, `requireUser()`, every flow (signup, login, reset, email/password change, delete), rate limits, and the Supabase dashboard settings they depend on.
 - [EMAIL.md](EMAIL.md) — the agent-run email setup: auth emails sent from a domain you own through Resend via Supabase custom SMTP, with the Cloudflare DNS records, the email rate limit, templates per project, limits and troubleshooting.

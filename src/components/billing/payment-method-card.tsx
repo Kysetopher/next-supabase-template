@@ -1,17 +1,7 @@
-import { Icon } from "@iconify/react";
+import { Icon } from "@chris/ui";
 
 import type { PaymentMethodSummary } from "@/lib/billing/customers";
 import { cn } from "@/lib/utils";
-
-const BRAND_ICONS: Record<string, string> = {
-  visa: "simple-icons:visa",
-  mastercard: "simple-icons:mastercard",
-  amex: "simple-icons:americanexpress",
-  discover: "simple-icons:discover",
-  jcb: "simple-icons:jcb",
-  diners: "simple-icons:dinersclub",
-  unionpay: "simple-icons:unionpay",
-};
 
 const BRAND_NAMES: Record<string, string> = {
   visa: "Visa",
@@ -43,7 +33,7 @@ export function PaymentMethodCard({ value, className }: { value: PaymentMethodSu
   if (!value) {
     return (
       <div className={cn("flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground", className)}>
-        <Icon icon="mdi:credit-card-off-outline" className="size-5" aria-hidden="true" />
+        <Icon name="credit-card" className="size-5" />
         No saved card
       </div>
     );
@@ -54,7 +44,7 @@ export function PaymentMethodCard({ value, className }: { value: PaymentMethodSu
 
   return (
     <div className={cn("flex items-center gap-4 rounded-lg border border-border bg-card px-4 py-3 text-card-foreground", className)}>
-      <Icon icon={BRAND_ICONS[brand] ?? "mdi:credit-card-outline"} className="size-8 shrink-0" aria-hidden="true" />
+      <Icon name="credit-card" className="size-8" />
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="text-sm font-medium">
           {BRAND_NAMES[brand] ?? "Card"} <span className="font-mono tracking-wider">•••• {value.last4 ?? "????"}</span>

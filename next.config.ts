@@ -28,6 +28,8 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // The component library and its tokens ship as TypeScript source; Next compiles them like its own code.
+  transpilePackages: ["@chris/ui", "@chris/tokens"],
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },

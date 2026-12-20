@@ -1,9 +1,8 @@
 import Link from "next/link";
 
 import { requestPasswordReset } from "@/lib/actions/auth";
-import { InputField } from "@/components/ui/input-field";
-import { SubmitButton } from "@/components/ui/submit-button";
 import { displayEmail, errorMessage } from "@/lib/url-messages";
+import { Input, SubmitButton } from "@chris/ui";
 
 export const metadata = {
   title: "Reset your password",
@@ -32,17 +31,17 @@ export default async function ForgotPasswordPage({
       </div>
 
       <form action={requestPasswordReset} className="flex flex-col gap-3">
-        <InputField
+        <Input
           name="email"
           type="email"
-          leftIcon="mdi:email-outline"
+          icon="mail"
           placeholder="Email"
           defaultValue={email ?? undefined}
           autoComplete="email"
           required
         />
         {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
-        <SubmitButton>Email me a code</SubmitButton>
+        <SubmitButton variant="primary">Email me a code</SubmitButton>
       </form>
 
       <p className="text-sm text-muted-foreground">

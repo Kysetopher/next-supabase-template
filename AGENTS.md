@@ -18,7 +18,7 @@ All project documentation lives in [docs/](docs/DOCS.md) — start there.
 
 - [docs/DOCS.md](docs/DOCS.md) — how documentation in this repo is organized
 - [docs/SETUP.md](docs/SETUP.md) — agent-run setup: paste one prompt into an AI coding agent to set the project up end to end
-- [docs/PROJECT.md](docs/PROJECT.md) — what this project is: stack, routes, layout, scripts, starting a new project
+- [docs/PROJECT.md](docs/PROJECT.md) — what this project is: stack, the component library (`@chris/ui`) and its updates, routes, layout, scripts, starting a new project
 - [docs/PRACTICES.md](docs/PRACTICES.md) — coding conventions: components, styling, data and security, testing
 - [docs/AUTH.md](docs/AUTH.md) — server-only Supabase Auth: middleware, `requireUser()`, every flow, rate limits, dashboard settings
 - [docs/EMAIL.md](docs/EMAIL.md) — agent-run email setup: auth emails sent from your own domain through Resend (Supabase custom SMTP, Cloudflare DNS), limits, troubleshooting

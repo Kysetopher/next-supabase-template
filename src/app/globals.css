@@ -1,10 +1,11 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "simplebar-react/dist/simplebar.min.css";
+/* The component library (@chris/ui): its classes, animations and scrollbar. It reads the tokens below. */
+@import "@chris/ui/ui.css";
 
 /*
  * Theme tokens — one fixed dark theme, neutral by default. Rebrand a project
- * by changing the values in :root only; every component reads these through
+ * by changing the values in :root only; every component (this app's and
+ * @chris/ui's) reads these through
  * the semantic utilities (bg-background, text-primary, border-border, ...),
  * never raw colors. Two files repeat the values because they can't read CSS
  * variables — src/app/global-error.tsx and FALLBACK in
@@ -51,6 +52,15 @@
 
   --input: #242426;
 
+  /* Pressed buttons and menu items: one step past --accent. */
+  --pressed: #2c2c30;
+
+  /* Status text (readable on the dark surfaces): ok, warning, error, info. */
+  --good: #4ade80;
+  --warn: #e3b341;
+  --bad: #e06c75;
+  --info: #7aa2f7;
+
   /* Chart ramp, dark-to-light steps of the primary hue. */
   --chart-1: #2a3170;
   --chart-2: #3a46a3;
@@ -85,6 +95,12 @@
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
 
+  --color-pressed: var(--pressed);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -99,6 +115,12 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* @chris/ui's icon sizes and stroke, and its popup shadow. */
+  --spacing-icon: 16px;
+  --spacing-icon-sm: 14px;
+  --icon-stroke: 1.75;
+  --shadow-popup: 0 8px 24px rgb(0 0 0 / 0.25);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);

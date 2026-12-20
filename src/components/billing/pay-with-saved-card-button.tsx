@@ -1,7 +1,6 @@
 import { payWithSavedCard } from "@/lib/actions/billing";
 import type { ProductKey } from "@/lib/billing/products";
-import { SubmitButton } from "@/components/ui/submit-button";
-import type { ButtonVariant } from "@/components/ui/button";
+import { SubmitButton, type ButtonVariant } from "@chris/ui";
 
 /**
  * One-click purchase of a one-time product with the customer's saved card

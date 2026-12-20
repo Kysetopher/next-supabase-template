@@ -2,9 +2,6 @@ import { logout, requestPasswordReset } from "@/lib/actions/auth";
 import { changeEmail, changePassword, deleteAccount } from "@/lib/actions/account";
 import { hasFreshEmailSignIn } from "@/lib/auth/password";
 import { db } from "@/lib/supabase/db";
-import { InputField } from "@/components/ui/input-field";
-import { PasswordInputField } from "@/components/ui/password-input-field";
-import { SubmitButton } from "@/components/ui/submit-button";
 import { errorMessage, noticeMessage } from "@/lib/url-messages";
 import { isBillingEnabled } from "@/lib/env";
 import { getDefaultPaymentMethod, getStripeCustomerId, type PaymentMethodSummary } from "@/lib/billing/customers";
@@ -13,6 +10,7 @@ import { getProduct } from "@/lib/billing/products";
 import { formatDate } from "@/lib/billing/format";
 import { ManageBillingButton } from "@/components/billing/manage-billing-button";
 import { PaymentMethodCard } from "@/components/billing/payment-method-card";
+import { Input, PasswordInput, SubmitButton } from "@chris/ui";
 
 type Supabase = Awaited<ReturnType<typeof db>>["supabase"];
 
@@ -101,21 +99,21 @@ export default async function AccountPage({
         <div className="flex flex-col gap-3">
           <h2 className="text-sm font-medium text-muted-foreground">Email</h2>
           <form action={changeEmail} className="flex flex-col gap-2">
-            <InputField
+            <Input
               name="email"
               type="email"
-              leftIcon="mdi:email-outline"
+              icon="mail"
               placeholder="New email"
               autoComplete="email"
               required
             />
             {needsCurrentPassword ? (
-              <PasswordInputField name="current" placeholder="Current password" autoComplete="current-password" required />
+              <PasswordInput name="current" placeholder="Current password" autoComplete="current-password" required />
             ) : null}
             <p className="text-xs text-muted-foreground">
               We&apos;ll email a confirmation link to the new address. It changes once you click it, in this browser.
             </p>
-            <SubmitButton variant="secondary" className="self-start">
+            <SubmitButton className="self-start">
               Change email
             </SubmitButton>
           </form>
@@ -125,28 +123,28 @@ export default async function AccountPage({
           <h2 className="text-sm font-medium text-muted-foreground">Password</h2>
           <form action={changePassword} className="flex flex-col gap-2">
             {needsCurrentPassword ? (
-              <PasswordInputField name="current" placeholder="Current password" autoComplete="current-password" required />
+              <PasswordInput name="current" placeholder="Current password" autoComplete="current-password" required />
             ) : (
               <p className="text-xs text-muted-foreground">
                 You just signed in with an emailed code, so you can set a new password without your current one.
               </p>
             )}
-            <PasswordInputField name="password" placeholder="New password" autoComplete="new-password" minLength={8} required />
-            <PasswordInputField
+            <PasswordInput name="password" placeholder="New password" autoComplete="new-password" minLength={8} required />
+            <PasswordInput
               name="confirm"
               placeholder="Confirm new password"
               autoComplete="new-password"
               minLength={8}
               required
             />
-            <SubmitButton variant="secondary" className="self-start">
+            <SubmitButton className="self-start">
               Change password
             </SubmitButton>
           </form>
           {needsCurrentPassword ? (
             <form action={requestPasswordReset}>
               <input type="hidden" name="email" value={user.email ?? ""} />
-              <SubmitButton variant="secondary" className="h-7 px-2.5 text-xs">
+              <SubmitButton>
                 Forgot your current password? Email me a code
               </SubmitButton>
             </form>
@@ -167,7 +165,7 @@ export default async function AccountPage({
         ) : null}
 
         <form action={logout}>
-          <SubmitButton variant="secondary">Log out</SubmitButton>
+          <SubmitButton>Log out</SubmitButton>
         </form>
 
         <div className="flex flex-col gap-3 border-t border-secondary pt-8">
@@ -176,14 +174,14 @@ export default async function AccountPage({
             Permanently deletes your account and everything in it. This can&apos;t be undone.
           </p>
           <form action={deleteAccount} className="flex flex-col gap-2">
-            <InputField
+            <Input
               name="confirmation"
               type="email"
               placeholder={`Type "${user.email ?? "your email"}" to confirm`}
               required
               autoComplete="off"
             />
-            <SubmitButton variant="destructive" className="self-start">
+            <SubmitButton variant="danger" className="self-start">
               Delete account
             </SubmitButton>
           </form>

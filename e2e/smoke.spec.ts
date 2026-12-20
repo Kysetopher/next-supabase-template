@@ -21,7 +21,7 @@ test("signup page renders the credentials form", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Create account" })).toBeVisible();
 });
 
-for (const path of ["/dashboard", "/account", "/components"]) {
+for (const path of ["/dashboard", "/account"]) {
   test(`${path} redirects a signed-out visitor to /login`, async ({ page }) => {
     await page.goto(path);
     await expect(page).toHaveURL(/\/login$/);

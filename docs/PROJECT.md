@@ -1,18 +1,28 @@
 # Project
 
-An unbranded starting point for web apps: Next.js 16 (App Router) + TypeScript + Tailwind v4 on Supabase, with a complete server-side auth shell, optional Stripe billing, and a shared UI component library. Every project starts as a copy of this repository; nothing in it names a product or client.
+An unbranded starting point for web apps: Next.js 16 (App Router) + TypeScript + Tailwind v4 on Supabase, with a complete server-side auth shell, optional Stripe billing, and the shared component library `@chris/ui`. Every project starts as a copy of this repository; nothing in it names a product or client.
 
 ## Stack
 
 | Layer | Choice |
 |---|---|
 | Framework | Next.js 16 App Router, React 19, TypeScript strict |
-| Styling | Tailwind v4 (`@tailwindcss/postcss`), semantic tokens in `src/app/globals.css`, `tw-animate-css` |
-| UI | Our own component library on Radix primitives, `@iconify/react` icons, `simplebar-react` scrolling |
+| Styling | Tailwind v4 (`@tailwindcss/postcss`), semantic tokens in `src/app/globals.css` |
+| UI | [`@chris/ui`](https://github.com/Kysetopher/ui) (MIT, on Radix primitives; Lucide icons; SimpleBar scrolling), pinned by commit — see "Component library" below |
 | Data + auth | Supabase (Postgres, Auth, Storage) through `@supabase/ssr`, server-side only |
 | Billing | Stripe (optional) — [STRIPE.md](STRIPE.md) |
 | Hosting | Cloudflare Workers via `@opennextjs/cloudflare`, deployed by Workers Builds; `wrangler` — [CLOUDFLARE.md](CLOUDFLARE.md) |
 | Tests | Playwright smoke tests; GitHub Actions CI |
+
+## Component library
+
+The UI comes from [`@chris/ui`](https://github.com/Kysetopher/ui) and its tokens package `@chris/tokens` ([design-system](https://github.com/Kysetopher/design-system)), both MIT. Every project made from this template uses the same library, so a fix or a new component made once reaches all of them.
+
+- **Use:** `import { Button, Input, PasswordInput, SubmitButton, Icon, buttonClass } from "@chris/ui"`; calendar, billing, charts, markdown and chat come from subpaths (`@chris/ui/calendar`, `@chris/ui/billing`, …). The library's README lists everything; `npm run gallery` in its repo shows every component.
+- **Theme:** `src/app/globals.css` imports `@chris/ui/ui.css` and keeps this project's own palette in `:root`. The library reads the same semantic names (`primary`, `secondary`, `muted-foreground`, …) plus a few of its own (`pressed`, `good`, `warn`, `bad`, `info`, icon sizes), all defined there. The tokens package's own `theme.css` is **not** imported: it carries the desktop's palette and dense sizes.
+- **Next.js:** `next.config.ts` lists both packages in `transpilePackages` (they ship TypeScript source). A Server Component can import any component and pass plain props; handlers need a client component.
+- **Updates are pinned.** `package.json` points at one commit of each repo (`https://github.com/Kysetopher/ui/archive/<commit>.tar.gz`); `npm update` never moves it. To take library updates: put the new commit in `package.json`, `npm install`, then `npm run typecheck`, `npm run lint` and `npm run test:e2e`, look at the pages, and commit. Never point it at a branch: an untested library change would reach the live site.
+- **Missing something?** Add it to the library (so every project gets it), not a local copy. Something only this project needs goes in a feature folder under `src/components/`.
 
 ## Routes
 
@@ -24,7 +34,6 @@ An unbranded starting point for web apps: Next.js 16 (App Router) + TypeScript +
 | `/auth/callback`, `/auth/email-change`, `/auth/recovery` | public | PKCE landing routes for emailed links (signup, email change, password reset) |
 | `/dashboard` | signed in | App home after sign-in |
 | `/account` | signed in | Email, password, billing, log out, delete account |
-| `/components` | signed in | Live gallery of every UI component |
 | `/checkout`, `/checkout/success` | signed in, billing enabled | Embedded Stripe checkout |
 | `/api/webhooks/stripe` | Stripe only | Signature-verified webhook |
 
@@ -37,13 +46,10 @@ src/
   middleware.ts            session refresh + optimistic redirects
   instrumentation.ts       env check at startup
   app/(auth)/              login, signup, check-email, forgot/reset password
-  app/(protected)/         dashboard, account, components gallery, checkout
+  app/(protected)/         dashboard, account, checkout
   app/auth/                PKCE callback routes
   app/api/webhooks/        Stripe webhook
-  components/ui/           the component library
-  components/calendar/     month / week / day event calendar
   components/billing/      checkout form, payment method card, billing buttons
-  components/gallery/      the /components gallery
   components/core/         app chrome (sidebar, header, footer, error state)
   hooks/                   client hooks
   lib/actions/             server actions (auth, account, billing)

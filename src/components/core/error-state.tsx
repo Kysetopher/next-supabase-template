@@ -2,8 +2,8 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { Button, buttonClass } from "@chris/ui";
 
-import { Button, buttonVariants } from "@/components/ui/button";
 
 /**
  * Shared body for the error boundaries (app/error.tsx, app/(protected)/error.tsx).
@@ -30,8 +30,8 @@ export function ErrorState({
         {error.digest ? <p className="font-mono text-xs text-muted-foreground">Ref: {error.digest}</p> : null}
       </div>
       <div className="flex gap-2">
-        <Button onClick={() => retry()}>Try again</Button>
-        <Link href="/" className={buttonVariants({ variant: "secondary" })}>
+        <Button variant="primary" onClick={() => retry()}>Try again</Button>
+        <Link href="/" className={buttonClass()}>
           Go home
         </Link>
       </div>

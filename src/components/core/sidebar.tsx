@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { Icon } from "@iconify/react";
+import { Icon, type IconName } from "@chris/ui";
 
 /** Slim icon-only nav for the protected app. Add a link here for each new page under `(protected)/`. */
-const LINKS = [
-  { href: "/dashboard", icon: "mdi:view-dashboard-outline", label: "Dashboard" },
-  { href: "/components", icon: "mdi:shape-outline", label: "Components" },
-  { href: "/account", icon: "mdi:account-outline", label: "Account" },
+const LINKS: { href: string; icon: IconName; label: string }[] = [
+  { href: "/dashboard", icon: "layout-dashboard", label: "Dashboard" },
+  { href: "/account", icon: "user", label: "Account" },
 ];
 
 export function Sidebar() {
@@ -18,7 +17,7 @@ export function Sidebar() {
           aria-label={label}
           className="relative inline-flex h-9 w-9 items-center justify-center text-muted-foreground/70 transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <Icon icon={icon} className="h-5 w-5" />
+          <Icon name={icon} className="size-5" />
         </Link>
       ))}
     </nav>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/lib/site";
+import { buttonClass } from "@chris/ui";
 
 export function PublicHeader() {
   return (
@@ -9,7 +9,7 @@ export function PublicHeader() {
       <Link href="/" className="text-sm font-medium">
         {site.name}
       </Link>
-      <Link href="/login" className={buttonVariants({ className: "ml-auto" })}>
+      <Link href="/login" className={`${buttonClass({ variant: "primary" })} ml-auto`}>
         Sign in
       </Link>
     </header>

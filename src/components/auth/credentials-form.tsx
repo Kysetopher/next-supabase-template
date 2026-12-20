@@ -1,6 +1,4 @@
-import { InputField } from "@/components/ui/input-field";
-import { PasswordInputField } from "@/components/ui/password-input-field";
-import { SubmitButton } from "@/components/ui/submit-button";
+import { Input, PasswordInput, SubmitButton } from "@chris/ui";
 
 export function CredentialsForm({
   action,
@@ -13,21 +11,21 @@ export function CredentialsForm({
 }) {
   return (
     <form action={action} className="flex flex-col gap-3">
-      <InputField
+      <Input
         name="email"
         type="email"
-        leftIcon="mdi:email-outline"
+        icon="mail"
         placeholder="Email"
         required
       />
-      <PasswordInputField
+      <PasswordInput
         name="password"
         placeholder="Password"
         autoComplete="current-password"
         required
       />
       {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
-      <SubmitButton>{submitLabel}</SubmitButton>
+      <SubmitButton variant="primary">{submitLabel}</SubmitButton>
     </form>
   );
 }

@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 import { PublicHeader } from "@/components/core/public-header";
-import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/lib/site";
+import { buttonClass } from "@chris/ui";
 
 export default function HomePage() {
   return (
@@ -12,10 +12,10 @@ export default function HomePage() {
         <h1 className="text-4xl font-semibold tracking-tight">{site.name}</h1>
         <p className="text-muted-foreground">{site.description}</p>
         <div className="flex gap-3">
-          <Link href="/signup" className={buttonVariants()}>
+          <Link href="/signup" className={buttonClass({ variant: "primary" })}>
             Create account
           </Link>
-          <Link href="/login" className={buttonVariants({ variant: "secondary" })}>
+          <Link href="/login" className={buttonClass()}>
             Log in
           </Link>
         </div>

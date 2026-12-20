@@ -1,8 +1,5 @@
-import { Icon } from "@iconify/react";
-
 import { manageBilling } from "@/lib/actions/billing";
-import { SubmitButton } from "@/components/ui/submit-button";
-import type { ButtonVariant } from "@/components/ui/button";
+import { SubmitButton, type ButtonVariant } from "@chris/ui";
 
 /**
  * Opens Stripe's Customer Portal (card, invoices, cancellation) via the
@@ -11,7 +8,7 @@ import type { ButtonVariant } from "@/components/ui/button";
  */
 export function ManageBillingButton({
   className,
-  variant = "secondary",
+  variant = "default",
   children = "Manage billing",
 }: {
   className?: string;
@@ -20,8 +17,7 @@ export function ManageBillingButton({
 }) {
   return (
     <form action={manageBilling}>
-      <SubmitButton variant={variant} className={className}>
-        <Icon icon="mdi:credit-card-outline" className="size-4" aria-hidden="true" />
+      <SubmitButton variant={variant} icon="credit-card" className={className}>
         {children}
       </SubmitButton>
     </form>

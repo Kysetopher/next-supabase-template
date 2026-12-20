@@ -4,9 +4,9 @@
 - Prefer Server Components; add `"use client"` only when the component needs state, effects, event handlers, or browser APIs. A file that attaches an `onClick` (or any handler) needs the directive even if it has no hooks.
 - Keep props small and focused.
 - Prefer context for shared state.
-- Use `src/components/ui` primitives where possible. The library is our own (shadcn-inspired, not managed by the shadcn CLI) — extend a component additively rather than copying it, and keep existing exports and props stable.
+- Use `@chris/ui` components where possible ([PROJECT.md](PROJECT.md) "Component library"). Don't copy one into this project to change it: a general improvement goes into the library (additively: existing exports and props stay stable), something only this project needs goes in a feature folder.
 - Keep helpers close to the component that owns them.
-- Feature modules (a group of components for one feature, e.g. `src/components/calendar/`, `src/components/billing/`) get their own folder under `src/components/`; app chrome lives in `src/components/core/`.
+- Feature modules (a group of components for one feature, e.g. `src/components/billing/`) get their own folder under `src/components/`; app chrome lives in `src/components/core/`.
 - Files are kebab-case; components are named exports.
 
 ## Styling
@@ -15,10 +15,10 @@
 - **One fixed theme, not two.** `src/app/globals.css` defines a single dark palette — no `.dark` class, no `prefers-color-scheme` branching. Never add a `dark:` variant anywhere; if a color needs to differ by context, that's what the semantic tokens below are for, not a second theme.
 - **Always use the semantic tokens** (`bg-background`, `text-foreground`, `border-border`, `bg-primary`, `text-muted-foreground`, `bg-secondary`, `text-destructive`, `focus-visible:ring-ring`, etc.) — never a raw color like `border-black/10` or a hex value. The full token set (background/foreground/card/popover/primary/secondary/muted/accent/destructive/success/warning/border/input/ring/chart-*) is defined in `globals.css`; extend that file rather than hardcoding a new color inline. `accent` is a dark hover surface, not a text color.
 - **`primary` is the only accent** — it's for buttons, focus rings, progress/active states, and links, never a large panel or a gradient. Everything else stays monochrome (background/foreground/muted/border). Rebranding a project means changing `--primary` (and its ring/chart steps), nothing else.
-- **`Button` variants have one job each.** `variant="primary"` (default) for the one primary action on a screen; `variant="secondary"` (a filled muted surface) for everything else; `ghost` for small inline controls; `destructive` for irreversible actions. `outline` and `link` exist for toolbars and inline text — don't reach for them, or an ad-hoc `border bg-transparent` override, where `secondary` fits. Style a `<Link>` as a button with `buttonVariants()`.
-- **Any button that triggers an awaited request must show `Button`'s `loading` prop while that request is in flight** — a Server Action form submit, a fetch mutation, anything where the user is waiting on a response. `loading` disables the button and swaps its content for a spinning `@iconify/react` loader icon (`lucide:loader-2`) so a slow response never looks identical to a dead click. For a Server Action `<form action={...}>`, use `SubmitButton` (`src/components/ui/submit-button.tsx`) instead of `Button` directly — it reads pending state via `useFormStatus()`, which only works in a component that's itself a descendant of the `<form>`. For a client-side mutation, pass the hook's own loading boolean straight into `loading`.
-- Use `@iconify/react` for icons.
-- **Scrolling regions use `simplebar-react`** (`<SimpleBar>`, or `PageScrollArea` for a full-height page; its CSS is imported in `globals.css`) rather than a bare `overflow-y-auto`, so scrollbars look the same everywhere.
+- **`Button` variants have one job each.** `variant="primary"` for the one primary action on a screen; the default (a filled muted surface) for everything else; `ghost` for small inline controls; `danger` for irreversible actions. No ad-hoc `border bg-transparent` overrides. Style a `<Link>` as a button with `buttonClass()` (`buttonClass({ variant: "primary" })` for the main one); it's a plain function, so Server Components can use it.
+- **Any button that triggers an awaited request must show `Button`'s `loading` prop while that request is in flight** — a Server Action form submit, a fetch mutation, anything where the user is waiting on a response. `loading` disables the button and shows a spinner so a slow response never looks identical to a dead click (an async `onClick` does this by itself). For a Server Action `<form action={...}>`, use `SubmitButton` from `@chris/ui` instead of `Button` directly — it reads pending state via `useFormStatus()`, which only works in a component that's itself a descendant of the `<form>`. For a client-side mutation, pass the hook's own loading boolean straight into `loading`.
+- Icons: `<Icon name="…" />` from `@chris/ui`, Lucide names only (or a component's `icon` prop). A name the library doesn't bundle yet is added to the library.
+- **Scrolling regions use `ScrollArea`** from `@chris/ui` rather than a bare `overflow-y-auto`, so scrollbars look the same everywhere (its CSS comes with `@chris/ui/ui.css`).
 - Ship mobile-friendly layouts by default: tap targets, readable line lengths, visible focus styles, no horizontal scroll at phone width.
 - Every interactive element is reachable by keyboard and labelled: `aria-label` on icon-only buttons, a label or `aria-label` on every input.
 
@@ -37,7 +37,7 @@
 ## Testing and checks
 - `npm run typecheck`, `npm run lint`, `npm run build` and `npm run test:e2e` must pass before a change is done; CI runs all four, then the Cloudflare Workers build (`npx opennextjs-cloudflare build`) — don't run that one locally ([CLOUDFLARE.md](CLOUDFLARE.md)).
 - Smoke tests in `e2e/` run with no Supabase or Stripe behind them. Add one for every new public page, protected route, or security behaviour (redirects, headers, error codes).
-- A new UI component gets an example in the `/components` gallery (`src/components/gallery/component-gallery.tsx`).
+- A new library component gets an example in the library's own gallery (its repo, `npm run gallery`), and the library's `npm run check` must pass.
 
 ## General
 - App Router only — no `pages/` directory.

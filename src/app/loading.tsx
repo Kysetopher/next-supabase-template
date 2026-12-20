@@ -1,5 +1,9 @@
-import { Loading } from "@/components/ui/loading";
+import { Spinner } from "@chris/ui";
 
 export default function RootLoading() {
-  return <Loading containerClassName="min-h-0 flex-1" />;
+  return (
+    <div className="flex min-h-0 flex-1 items-center justify-center">
+      <Spinner className="size-12 text-primary" />
+    </div>
+  );
 }

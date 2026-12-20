@@ -1,10 +1,8 @@
 import Link from "next/link";
 
 import { requestPasswordReset, resetPassword } from "@/lib/actions/auth";
-import { InputField } from "@/components/ui/input-field";
-import { PasswordInputField } from "@/components/ui/password-input-field";
-import { SubmitButton } from "@/components/ui/submit-button";
 import { displayEmail, errorMessage } from "@/lib/url-messages";
+import { Input, PasswordInput, SubmitButton } from "@chris/ui";
 
 export const metadata = {
   title: "Set a new password",
@@ -55,7 +53,7 @@ export default async function ResetPasswordPage({
 
       <form action={resetPassword} className="flex flex-col gap-3">
         <input type="hidden" name="email" value={email} />
-        <InputField
+        <Input
           name="code"
           inputMode="numeric"
           autoComplete="one-time-code"
@@ -65,14 +63,14 @@ export default async function ResetPasswordPage({
           aria-label="Reset code"
           required
         />
-        <PasswordInputField
+        <PasswordInput
           name="password"
           placeholder="New password"
           autoComplete="new-password"
           minLength={8}
           required
         />
-        <PasswordInputField
+        <PasswordInput
           name="confirm"
           placeholder="Confirm new password"
           autoComplete="new-password"
@@ -80,12 +78,12 @@ export default async function ResetPasswordPage({
           required
         />
         {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
-        <SubmitButton>Set password and log in</SubmitButton>
+        <SubmitButton variant="primary">Set password and log in</SubmitButton>
       </form>
 
       <form action={requestPasswordReset}>
         <input type="hidden" name="email" value={email} />
-        <SubmitButton variant="secondary" className="h-7 px-2.5 text-xs">
+        <SubmitButton>
           Send a new code
         </SubmitButton>
       </form>

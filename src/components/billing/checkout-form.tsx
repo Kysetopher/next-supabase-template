@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { loadStripe, type Appearance, type Stripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
-
-import { Button } from "@/components/ui/button";
+import { Button } from "@chris/ui";
 
 /**
  * The publishable key arrives as a prop, read on the server at request time
@@ -135,7 +134,7 @@ function PaymentForm({ returnUrl, submitLabel }: { returnUrl: string; submitLabe
           {error}
         </p>
       ) : null}
-      <Button type="submit" loading={submitting} disabled={!stripe || !elements} className="w-full">
+      <Button variant="primary" type="submit" loading={submitting} disabled={!stripe || !elements} className="w-full">
         {submitLabel}
       </Button>
     </form>

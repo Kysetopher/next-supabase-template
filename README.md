@@ -1,14 +1,14 @@
 # Next.js + Supabase template
 
-An unbranded starting point: Next.js 16 (App Router) + TypeScript + Tailwind v4, with a complete server-side Supabase Auth shell and a shared UI component library.
+An unbranded starting point: Next.js 16 (App Router) + TypeScript + Tailwind v4, with a complete server-side Supabase Auth shell, on the shared component library `@chris/ui`.
 
 All documentation lives in [docs/](docs/DOCS.md): [SETUP](docs/SETUP.md) · [PROJECT](docs/PROJECT.md) · [PRACTICES](docs/PRACTICES.md) · [AUTH](docs/AUTH.md) · [STRIPE](docs/STRIPE.md) · [CLOUDFLARE](docs/CLOUDFLARE.md) · [SKILLS](docs/SKILLS.md) · [MCP](docs/MCP.md).
 
 ## What's in it
 
 - **Auth** (see [docs/AUTH.md](docs/AUTH.md)): sign up with email confirmation (PKCE), log in, forgot/reset password by 6-digit code, change email, change password, delete account, log out. Session refresh in `src/middleware.ts`, `requireUser()` as the real gate, per-email Postgres rate limits that fail closed.
-- **Protected app shell**: `(protected)/` layout with a slim sidebar, `/dashboard`, `/account`, and `/components` (a gallery of every UI component).
-- **UI library** (`src/components/ui`): Radix-based primitives and composites — buttons, inputs, selects, dialogs, menus, tables, data table, date/time pickers, phone input, tabs, accordion, cards, motion/reveal effects and more. All colors come from semantic tokens.
+- **Protected app shell**: `(protected)/` layout with a slim sidebar, `/dashboard` and `/account`.
+- **UI library**: [`@chris/ui`](https://github.com/Kysetopher/ui) (MIT), shared with every project made from this template: buttons, inputs, dialogs, menus, tables, calendar, billing widgets and more, with Lucide icons. Pinned to one commit and updated on purpose ([docs/PROJECT.md](docs/PROJECT.md) "Component library"). All colors come from the semantic tokens in `src/app/globals.css`, so each project keeps its own brand.
 
 ## Setup
 
@@ -62,9 +62,8 @@ Details: [docs/CLOUDFLARE.md](docs/CLOUDFLARE.md).
 src/
   middleware.ts            session refresh + optimistic redirects
   app/(auth)/              login, signup, check-email, forgot/reset password
-  app/(protected)/         dashboard, account, components gallery
+  app/(protected)/         dashboard, account
   app/auth/                PKCE callback routes
-  components/ui/           the component library
   components/core/         app chrome (sidebar, header, footer)
   lib/actions/             server actions (auth, account)
   lib/auth/                email limits, fresh-sign-in check

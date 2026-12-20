@@ -16,7 +16,7 @@ Auth model: docs/AUTH.md. Conventions: docs/PRACTICES.md.
 3. `export const metadata = { title: "<Title>" }` (the root layout appends the site name).
 4. Wrap content like the existing pages:
    `<div className="min-h-0 flex-1 overflow-y-auto"><div className="mx-auto ... px-4 py-12">`.
-5. Add a sidebar link in `src/components/core/sidebar.tsx` (icon from Iconify `mdi:*`).
+5. Add a sidebar link in `src/components/core/sidebar.tsx` (a Lucide icon name, `IconName` from `@chris/ui`).
 6. Add the route to `disallow` in `src/app/robots.ts`.
 7. Loading and error states come from `(protected)/loading.tsx` and `(protected)/error.tsx`; add a route-level `loading.tsx` only if the page needs a different skeleton.
 8. Add a smoke test in `e2e/` that the route redirects a signed-out visitor to `/login`.

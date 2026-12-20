@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { isBillingEnabled } from "@/lib/env";
 import { requireUser } from "@/lib/supabase/dal";
 import { getProduct } from "@/lib/billing/products";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonClass } from "@chris/ui";
 
 export const metadata = {
   title: "Payment status",
@@ -55,10 +55,10 @@ export default async function CheckoutSuccessPage({
         {product ? <p className="text-sm font-medium">{product.name}</p> : null}
         <p className="text-sm text-muted-foreground">{message.body}</p>
         <div className="mt-4 flex gap-2">
-          <Link href="/account" className={buttonVariants({ variant: "secondary" })}>
+          <Link href="/account" className={buttonClass()}>
             View account
           </Link>
-          <Link href="/dashboard" className={buttonVariants()}>
+          <Link href="/dashboard" className={buttonClass({ variant: "primary" })}>
             Go to dashboard
           </Link>
         </div>
